@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+title: "BW-ACTUARY-PRISM: Exposure-Offset Poisson/Gamma/Tweedie Actuarial Ensembling, Exact Bonus-Malus Monotonicity, Portfolio Balance Autocalibration, and Solvency II Conformal Claims-Reserve Adequacy on freMTPL2 (678,013 Policies)"
+message: "If you use this benchmark or codebase, please cite it as below."
+type: software
+authors:
+  - family-names: Aslam
+    given-names: Deen
+    affiliation: "BespokeWorks AI Ltd"
+  - family-names: Coleman
+    given-names: Theo
+    affiliation: "BespokeWorks AI Ltd"
+date-released: "2026-12-26"
+license: MIT
+url: "https://bespokeworks.ai"
+repository-code: "https://github.com/c1theo/BW-ACTUARY-PRISM"

@@ -1,0 +1,378 @@
+{
+  "benchmark_name": "BW-ACTUARY-PRISM",
+  "authors": "Deen Aslam, Theo Coleman (BespokeWorks AI Ltd)",
+  "license": "CC-BY-4.0",
+  "data_files_hashed": 2,
+  "dataset_stats": {
+    "n_policies": 678013,
+    "n_unique_idpol": 678013,
+    "total_exposure_years": 358360.1054629838,
+    "total_claims_raw": 36102,
+    "total_claims_capped4": 36056,
+    "empirical_claim_frequency": 0.1006138781922095,
+    "n_sev_rows_raw": 26639,
+    "n_policies_with_positive_sev": 24944,
+    "total_sev_eur_raw": 60697930.68000001,
+    "total_sev_eur_capped200k": 52200427.18,
+    "empirical_pure_premium_eur": 145.66472769774302,
+    "sev_cap_eur": 200000.0
+  },
+  "cv_protocol": "5-fold policy-ID-disjoint stratified CV (0/20 policy overlaps)",
+  "policy_id_fold_overlaps": 0,
+  "bm_shock_policies_audited": 678012,
+  "frequency_results": {
+    "Actuarial_GLM": {
+      "poisson_deviance": 0.313856389266235,
+      "poisson_deviance_x100": 31.3856389266235,
+      "normalized_gini": 0.2953501683714373,
+      "portfolio_balance_error_pct": 0.012073437358525863,
+      "total_predicted_claims": 36060.35319857399,
+      "bm_plus20_violations": 0,
+      "bm_plus20_violation_rate_pct": 0.0
+    },
+    "LightGBM_Actuarial": {
+      "poisson_deviance": 0.3018991717703493,
+      "poisson_deviance_x100": 30.189917177034932,
+      "normalized_gini": 0.3564699554016002,
+      "portfolio_balance_error_pct": 0.010759382449562432,
+      "total_predicted_claims": 36052.120597063986,
+      "bm_plus20_violations": 22215,
+      "bm_plus20_violation_rate_pct": 3.276490681580857
+    },
+    "XGBoost_Actuarial": {
+      "poisson_deviance": 0.30240275732442323,
+      "poisson_deviance_x100": 30.240275732442324,
+      "normalized_gini": 0.3530581793215045,
+      "portfolio_balance_error_pct": 0.23127530723840461,
+      "total_predicted_claims": 36139.38862477788,
+      "bm_plus20_violations": 21056,
+      "bm_plus20_violation_rate_pct": 3.1055497542816353
+    },
+    "CatBoost_Actuarial": {
+      "poisson_deviance": 0.30302321762696505,
+      "poisson_deviance_x100": 30.302321762696504,
+      "normalized_gini": 0.349312702444811,
+      "portfolio_balance_error_pct": 0.10020396303824307,
+      "total_predicted_claims": 36019.87045908693,
+      "bm_plus20_violations": 26915,
+      "bm_plus20_violation_rate_pct": 3.9696937517330078
+    },
+    "CANN_Actuarial": {
+      "poisson_deviance": 0.3081482821402466,
+      "poisson_deviance_x100": 30.814828214024658,
+      "normalized_gini": 0.316332272367523,
+      "portfolio_balance_error_pct": 0.4641421748250994,
+      "total_predicted_claims": 35888.64889744506,
+      "bm_plus20_violations": 14034,
+      "bm_plus20_violation_rate_pct": 2.0698748694713367
+    },
+    "BW_ACTUARY_PRISM_Monotone": {
+      "poisson_deviance": 0.3033911285712627,
+      "poisson_deviance_x100": 30.33911285712627,
+      "normalized_gini": 0.3470200722445467,
+      "portfolio_balance_error_pct": 0.07757860362538865,
+      "total_predicted_claims": 36083.97174132317,
+      "bm_plus20_violations": 0,
+      "bm_plus20_violation_rate_pct": 0.0
+    },
+    "BW_ACTUARY_PRISM": {
+      "poisson_deviance": 0.3019569957067013,
+      "poisson_deviance_x100": 30.195699570670133,
+      "normalized_gini": 0.3565049228506807,
+      "portfolio_balance_error_pct": 0.04027345954109611,
+      "total_predicted_claims": 36070.52099857214,
+      "bm_plus20_violations": 21441,
+      "bm_plus20_violation_rate_pct": 3.162333410028141
+    }
+  },
+  "frequency_paired_ztests_vs_prism": {
+    "Actuarial_GLM": {
+      "mean_deviance_reduction": 0.011899393559533676,
+      "z_stat": 46.19744215438987,
+      "p_value_two_sided": 0.0
+    },
+    "LightGBM_Actuarial": {
+      "mean_deviance_reduction": -5.782393635193579e-05,
+      "z_stat": -1.9459467391040455,
+      "p_value_two_sided": 0.05166113773593188
+    },
+    "XGBoost_Actuarial": {
+      "mean_deviance_reduction": 0.0004457616177219324,
+      "z_stat": 7.2551440410233194,
+      "p_value_two_sided": 4.0123461801128075e-13
+    },
+    "CatBoost_Actuarial": {
+      "mean_deviance_reduction": 0.0010662219202637472,
+      "z_stat": 12.394880942904473,
+      "p_value_two_sided": 2.785591389632675e-35
+    },
+    "CANN_Actuarial": {
+      "mean_deviance_reduction": 0.006191286433545339,
+      "z_stat": 32.16892832259753,
+      "p_value_two_sided": 4.8022521581154155e-227
+    },
+    "BW_ACTUARY_PRISM_Monotone": {
+      "mean_deviance_reduction": 0.0014341328645613967,
+      "z_stat": 18.11422844442526,
+      "p_value_two_sided": 2.4609855451963462e-73
+    }
+  },
+  "severity_results": {
+    "n_positive_claim_policies": 24944,
+    "Actuarial_GLM_gamma_deviance": 1.4243171818927238,
+    "BW_ACTUARY_PRISM_gamma_deviance": 1.4282747742721387
+  },
+  "pure_premium_results": {
+    "Actuarial_GLM": {
+      "tweedie_p15_deviance": 77.93984292501004,
+      "normalized_gini": 0.2717993056264684,
+      "portfolio_balance_error_pct": 0.0113149092431524,
+      "total_predicted_eur": 52194520.749040045,
+      "bm_plus20_violations": 0,
+      "bm_plus20_violation_rate_pct": 0.0
+    },
+    "LightGBM_Actuarial": {
+      "tweedie_p15_deviance": 77.15607300306009,
+      "normalized_gini": 0.33320483060798367,
+      "portfolio_balance_error_pct": 22.67117557032171,
+      "total_predicted_eur": 40365976.685564265,
+      "bm_plus20_violations": 28418,
+      "bm_plus20_violation_rate_pct": 4.19137124416677
+    },
+    "XGBoost_Actuarial": {
+      "tweedie_p15_deviance": 77.47819415458093,
+      "normalized_gini": 0.33139585492679635,
+      "portfolio_balance_error_pct": 23.58558613191913,
+      "total_predicted_eur": 39888650.466231376,
+      "bm_plus20_violations": 31349,
+      "bm_plus20_violation_rate_pct": 4.623664477914845
+    },
+    "CatBoost_Actuarial": {
+      "tweedie_p15_deviance": 76.1259127294448,
+      "normalized_gini": 0.332621501837337,
+      "portfolio_balance_error_pct": 11.818912539552763,
+      "total_predicted_eur": 46030904.34632287,
+      "bm_plus20_violations": 22254,
+      "bm_plus20_violation_rate_pct": 3.2822427921629704
+    },
+    "CANN_Actuarial": {
+      "tweedie_p15_deviance": 77.67987504814376,
+      "normalized_gini": 0.2886485720322256,
+      "portfolio_balance_error_pct": 0.6882910891977391,
+      "total_predicted_eur": 51841136.291196905,
+      "bm_plus20_violations": 10349,
+      "bm_plus20_violation_rate_pct": 1.5263741644690654
+    },
+    "BW_ACTUARY_PRISM_Monotone": {
+      "tweedie_p15_deviance": 76.117079291692,
+      "normalized_gini": 0.32698395847920125,
+      "portfolio_balance_error_pct": 0.07938957282452593,
+      "total_predicted_eur": 52241868.87615078,
+      "bm_plus20_violations": 0,
+      "bm_plus20_violation_rate_pct": 0.0
+    },
+    "BW_ACTUARY_PRISM": {
+      "tweedie_p15_deviance": 75.72080943937145,
+      "normalized_gini": 0.3380598269777604,
+      "portfolio_balance_error_pct": 0.028114540659973555,
+      "total_predicted_eur": 52215103.0903242,
+      "bm_plus20_violations": 14145,
+      "bm_plus20_violation_rate_pct": 2.086246261128122
+    }
+  },
+  "pure_premium_paired_ztests_vs_prism": {
+    "Actuarial_GLM": {
+      "mean_deviance_reduction": 1.1728581515978862,
+      "z_stat": 10.146142919607527,
+      "p_value_two_sided": 3.4471937829944254e-24
+    },
+    "LightGBM_Actuarial": {
+      "mean_deviance_reduction": 0.7586007968145725,
+      "z_stat": 4.184711394424756,
+      "p_value_two_sided": 2.8552862914373383e-05
+    },
+    "XGBoost_Actuarial": {
+      "mean_deviance_reduction": 0.9288561898982826,
+      "z_stat": 4.318691337234096,
+      "p_value_two_sided": 1.569571136728007e-05
+    },
+    "CatBoost_Actuarial": {
+      "mean_deviance_reduction": 0.21411515377151916,
+      "z_stat": 2.3095698296412017,
+      "p_value_two_sided": 0.02091198153912559
+    },
+    "CANN_Actuarial": {
+      "mean_deviance_reduction": 1.0354535358002657,
+      "z_stat": 9.93301709288741,
+      "p_value_two_sided": 2.9906678818823856e-23
+    },
+    "BW_ACTUARY_PRISM_Monotone": {
+      "mean_deviance_reduction": 0.2094462880053756,
+      "z_stat": 7.8756896279798925,
+      "p_value_two_sided": 3.388684928259464e-15
+    }
+  },
+  "double_lift_freq_vs_glm": {
+    "decile": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "mean_ratio_model_over_glm": [
+      0.5611418593660746,
+      0.7301258405630799,
+      0.8017306054541501,
+      0.859898982368172,
+      0.9146540606255651,
+      0.9697869770522003,
+      1.028768746625315,
+      1.0988092151645865,
+      1.2032099313906495,
+      1.7890183229104004
+    ],
+    "observed_rate": [
+      0.07573424919247519,
+      0.06471257405480522,
+      0.06683206012418101,
+      0.07500701217128276,
+      0.07732532695045786,
+      0.08326815904335186,
+      0.0862252581939594,
+      0.096858908452575,
+      0.11262265474983053,
+      0.26755257234822943
+    ],
+    "model_rate": [
+      0.08361968587707819,
+      0.06927730422437264,
+      0.07290157145856248,
+      0.07706044206663015,
+      0.08088494977164072,
+      0.08461830352190426,
+      0.08880264483984243,
+      0.09509383119602105,
+      0.1087046917450659,
+      0.24557340333997021
+    ],
+    "glm_rate": [
+      0.1579940786953265,
+      0.09491258999678347,
+      0.09093316108657008,
+      0.08961370314061354,
+      0.08842426846900522,
+      0.08725654202012167,
+      0.08631846085583875,
+      0.08654262893543191,
+      0.09034090777905604,
+      0.13392443028100515
+    ]
+  },
+  "double_lift_pp_vs_glm": {
+    "decile": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "mean_ratio_model_over_glm": [
+      0.4911288488228731,
+      0.7005957791418217,
+      0.7959954626377314,
+      0.8720016527852706,
+      0.9437887666661062,
+      1.0167224017032652,
+      1.097191816775624,
+      1.19676166557076,
+      1.345841260880883,
+      1.8659754750813775
+    ],
+    "observed_rate": [
+      103.6184956305715,
+      110.19212536068949,
+      115.67206942943797,
+      105.65259160704797,
+      95.54228776985317,
+      114.69943080258327,
+      126.45047067557712,
+      159.4280970810682,
+      172.2945420928637,
+      353.09563946003135
+    ],
+    "model_rate": [
+      119.3117773946904,
+      101.24092152320944,
+      104.90243943738093,
+      112.37664256411574,
+      119.30355738184431,
+      126.99965533951881,
+      135.50134139932263,
+      149.4623149256947,
+      177.0879404920378,
+      310.8656231989963
+    ],
+    "glm_rate": [
+      255.8929386501624,
+      144.70222534852823,
+      131.82838817616732,
+      128.88986746869548,
+      126.42885956626806,
+      124.9383502452211,
+      123.51524950719482,
+      124.91000922356939,
+      131.53648637847817,
+      163.8417103890072
+    ]
+  },
+  "prism_mean_weights_freq": {
+    "LightGBM_Poisson": 0.7353082458104108,
+    "XGBoost_Poisson": 0.2646917541895891,
+    "CatBoost_Poisson": 1.014349943087702e-16,
+    "CANN_Wuthrich": 2.945921298244149e-17
+  },
+  "prism_mean_weights_pp": {
+    "Compound_FreqSev_PRISM": 0.5395711308260668,
+    "Direct_Tweedie_LGBM": 0.10009976692829596,
+    "Direct_Tweedie_XGB": 0.16731609310571666,
+    "Direct_Tweedie_CatBoost": 0.19301300913992056
+  },
+  "conformal_reserve_adequacy_freq": {
+    "block_size_policies": 1000,
+    "n_oos_subportfolios": 675,
+    "reserve_adequacy_90pct": 0.8992592592592593,
+    "reserve_adequacy_95pct": 0.9481481481481482,
+    "reserve_adequacy_99pct": 0.9911111111111112,
+    "mean_95pct_reserve_cushion_pct": 25.5638074429821
+  },
+  "conformal_reserve_adequacy_pp": {
+    "block_size_policies": 1000,
+    "n_oos_subportfolios": 675,
+    "reserve_adequacy_90pct": 0.9007407407407407,
+    "reserve_adequacy_95pct": 0.9511111111111111,
+    "reserve_adequacy_99pct": 0.9925925925925926,
+    "mean_95pct_reserve_cushion_pct": 149.56464764650391
+  },
+  "op16_shuffled_null_audit": {
+    "n_seeds": 3,
+    "null_normalized_ginis": [
+      0.010904984593195546,
+      0.017987454393397866,
+      0.006373196520498542
+    ],
+    "mean_null_normalized_gini": 0.011755211835697318,
+    "max_abs_null_gini": 0.017987454393397866
+  },
+  "total_runtime_sec": 1292.7870860099792
+}

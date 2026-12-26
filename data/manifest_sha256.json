@@ -1,0 +1,10 @@
+{
+  "freMTPL2freq.parquet": {
+    "bytes": 7431960,
+    "sha256": "5dfc90e2935fee20c952354f3e19c76a0ecd617d80153491d39bb4ede39d4b8e"
+  },
+  "freMTPL2sev.parquet": {
+    "bytes": 267889,
+    "sha256": "54f55006fec5ac994ab9d8f68e488b7bb2b6720491e751f8b0dd8f784eebbf45"
+  }
+}
